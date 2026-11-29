@@ -20,7 +20,7 @@ from . import _
 from .ConfigInit import REGION_NAMES, TSIDS, getselectedregions
 from .SamsungTVRequest import samsungRequest
 from .Variables import TIMER_FILE, NODATA_FILE, BOUQUET_FILE, BOUQUET_NAME, CHANNELLIST_FILE, XMLTV_FILE
-from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, importXMLTVGuide, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
+from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, DOWNLOAD_LOCK, acquireDownloadLock, waitForEpgImport, importXMLTVGuide, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
 from .M3UPlaylist import writeM3UPlaylist
 from .Debug import logger
 
@@ -57,6 +57,7 @@ class SamsungTVDownloadBase(TVDownloadBase):
 
     FINALIZE_DELAY = 3  # let the reactor paint 100% before the next region resets it to 0%
     SILENT_IN_PROGRESS_TEXT = _("A silent download is in progress.")
+    WAITING_FOR_OTHER_TEXT = _("Waiting for the update of another plugin...")
     PICONS_LABEL = _("picons")
     FETCHING_PICONS_TEXT = _("Fetching picons...")
     UPDATE_COMPLETED_TEXT = _("Live-TV update completed")
@@ -284,11 +285,16 @@ class DownloadSilent(TVDownloadSilentMixin, SamsungTVDownloadBase):
         if self._isDownloadActive():
             return  # a full update won the race - it refreshes EPG too, nothing more to do
         self._setDownloadActive(True)
+        if not acquireDownloadLock("Samsung TV Plus EPG refresh"):   # after the update of another plugin (DOWNLOAD_LOCK)
+            self._setDownloadActive(False)   # Enigma2 shuts down
+            return
         try:
             locations = [x for x in self._selectedLocations() if x] or [self._defaultLocation()]
             for cc in locations:
                 self._refreshEpgOnly(cc)
+            waitForEpgImport()
         finally:
+            DOWNLOAD_LOCK.release()
             self._setDownloadActive(False)
 
 

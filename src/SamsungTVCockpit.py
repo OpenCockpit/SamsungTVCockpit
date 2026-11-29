@@ -10,7 +10,6 @@ from Components.config import config
 from Components.Button import Button
 from Components.Label import Label
 from Components.Pixmap import Pixmap
-from Components.ScrollLabel import ScrollLabel
 from Components.Sources.StaticText import StaticText
 from Screens.ChoiceBox import ChoiceBox
 from Screens.HelpMenu import HelpableScreen
@@ -66,8 +65,7 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         self["key_menu"] = StaticText(_("MENU"))
         self["poster"] = Pixmap()
         self["posterBG"] = Label()
-        self["infoBG"] = Label()  # the canvas of the information field: shown with it
-        self["info"] = ScrollLabel()
+        self["info"] = StaticText()  # combined info for fluid layout, scrolled vertically by COCRunningText
 
         self["feedlist"].onSelectionChanged.append(self.update_data)
 
@@ -92,14 +90,6 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         )
         self["MDBActions"].setEnabled(False)
 
-        self["InfoNavigationActions"] = HelpableActionMap(
-            self, ["NavigationActions"],
-            {
-                "pageUp": (self["info"].pageUp, _("Scroll the information field")),
-                "pageDown": (self["info"].pageDown, _("Scroll the information field")),
-            }, -1
-        )
-
         self.updatebutton()
 
         if self.updatebutton not in Silent.afterUpdate:
@@ -108,8 +98,6 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         self.updateDataTimer = eTimer()
         self.updateDataTimer.callback.append(self._do_update_data)
         self.initialise()
-        self.onLayoutFinish.append(self["info"].hide)
-        self.onLayoutFinish.append(self["infoBG"].hide)
         self.onLayoutFinish.append(self.getCategories)
 
     def initialise(self):
@@ -123,7 +111,6 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         self["poster"].hide()
         self["posterBG"].hide()
         self["info"].setText("")
-        self["infoBG"].hide()
         self["vtitle"].setText("")
         self["loading"].show()
         self.title = _("Samsung TV Plus") + " - " + self.titlemenu
@@ -176,13 +163,7 @@ class SamsungTVCockpit(Screen, HelpableScreen):
     def updateInfo(self):
         spacer = "\n" if self.vinfo or self.description else ""
         text = "\n".join([x for x in (self.vinfo, self.description, spacer) if x])
-        self["info"].setText(text)
-        if text:
-            self["infoBG"].show()
-            self["info"].show()
-        else:
-            self["info"].hide()
-            self["infoBG"].hide()
+        self["info"].setText(text)   # the skin shows the text and its canvas only when there is text (ConditionalShowHide)
 
     def downloadPostersCallback(self, filename, name):
         logger.debug("downloadPostersCallback: filename=%r name=%r self.picname=%r", filename, name, self.picname)

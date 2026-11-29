@@ -111,6 +111,9 @@ msgstr "Erstelle Live-TV Bouquet"
 msgid "A silent download is in progress."
 msgstr "Ein Download ist im Hintergrund aktiv."
 
+msgid "Waiting for the update of another plugin..."
+msgstr "Warte auf die Aktualisierung eines anderen Plugins..."
+
 msgid "picons"
 msgstr "Picons"
 

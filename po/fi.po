@@ -111,6 +111,9 @@ msgstr "Luo Live-TV -suosikkilista"
 msgid "A silent download is in progress."
 msgstr "Lataus on käynnissä taustalla."
 
+msgid "Waiting for the update of another plugin..."
+msgstr "Odotetaan toisen lisäosan päivitystä..."
+
 msgid "picons"
 msgstr "kanavalogot"
 

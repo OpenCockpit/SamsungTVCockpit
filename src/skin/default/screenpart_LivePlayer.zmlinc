@@ -1,0 +1,12 @@
+# CockpitLivePlayer's panel: the common one of the players (screenpart_PlayerPanel), with CockpitLivePlayer's own parts in it
+screen:
+  name: "LivePlayer"
+  children:
+    - xmlinc:
+        file: "screenpart_PlayerPanel.ymlinc"
+        position: "0,0"
+        icon_part: "screenpart_PlayerIcon"
+        title_part: "screenpart_LivePlayerTitle"
+        times_part: "screenpart_LivePlayerTimes"
+        progress_part: "screenpart_LivePlayerProgress"
+        endtime_part: "screenpart_LivePlayerEndTime"
