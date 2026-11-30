@@ -6,3 +6,5 @@ screen:
     - xmlinc:
         file: "screenpart_LivePlayer.ymlinc"
         position: "38,860"
+        width: "$screen_width"
+        height: "$screen_height"
