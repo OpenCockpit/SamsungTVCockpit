@@ -999,6 +999,9 @@ msgstr "Sambia"
 msgid "Zimbabwe"
 msgstr "Simbabwe"
 
+msgid "Select directory"
+msgstr "Verzeichnis-Auswahl"
+
 msgid "%s has been updated. Restart Enigma2 now to use the new version?"
 msgstr "Für %s wurde eine neue Version installiert. Soll Enigma2 neu gestartet werden, um die neue Version zu laden?"
 

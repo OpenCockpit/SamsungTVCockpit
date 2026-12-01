@@ -16,9 +16,10 @@ from .CockpitTVDownload import removeBouquetVariants
 from .PiconFetcher import PiconFetcher
 from .Variables import BOUQUET_FILE
 from .Version import VERSION
+from .DirectorySetup import DirectorySetup
 
 
-class SamsungTVSetup(Setup):
+class SamsungTVSetup(DirectorySetup, Setup):
     def __init__(self, session):
         Setup.__init__(self, session, setup="Samsung TV")
         if "key_yellow" not in self:

@@ -5,8 +5,8 @@ screen:
   position: "fill"
   resolution: "396,240"
   children:
-    - xmlinc:
-        file: "screenpart_LCDBackground.ymlinc"
+    - include:
+        file: "screenpart_LCDBackground"
         position: "0,0"
         width: "$screen_width"
         height: "$screen_height"

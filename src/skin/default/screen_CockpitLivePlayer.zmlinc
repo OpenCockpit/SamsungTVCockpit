@@ -3,8 +3,8 @@ screen:
   position: "center,center"
   size: "1920,1080"
   children:
-    - xmlinc:
-        file: "screenpart_LivePlayer.ymlinc"
+    - include:
+        file: "screenpart_LivePlayer"
         position: "38,860"
         width: "$screen_width"
         height: "$screen_height"
