@@ -1,11 +1,11 @@
-# CockpitLivePlayer's panel: the common one of the players (screenpart_PlayerPanel), with CockpitLivePlayer's own parts in it
+# CockpitLivePlayer's panel: the common one of the players (screenpart_PlayerPanelBody), with CockpitLivePlayer's own parts in it
 screen:
   name: "LivePlayer"
   children:
     - param: {name: "width"}
     - param: {name: "height"}
     - include:
-        file: "screenpart_PlayerPanel"
+        file: "screenpart_PlayerPanelBody"
         position: "0,0"
         width: "$width"
         height: "$height"

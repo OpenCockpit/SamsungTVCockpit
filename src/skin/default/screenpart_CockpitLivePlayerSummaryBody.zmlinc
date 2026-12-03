@@ -1,0 +1,72 @@
+# the content of the screen CockpitLivePlayerSummary
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$F_big"
+                    halign: "center"
+                    render: "Label"
+                    source: "session.Event_Now"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "EventName"
+                          text: "Name"
+                    position: "0,0"
+                    size: "198+($screen_width-4)-198,130"
+                - widget:
+                    borderColor: "FdLcdAmber"
+                    borderWidth: "2"
+                    foregroundColor: "FdLcdWhite"
+                    render: "Progress"
+                    source: "session.Event_Now"
+                    transparent: "1"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "EventTime"
+                          text: "Progress"
+                    position: "0,140"
+                    size: "198+($screen_width-4)-198,20"
+                - widget:
+                    font: "$F_bigger"
+                    halign: "left"
+                    render: "Label"
+                    source: "session.Event_Now"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "EventTime"
+                          text: "EndTime"
+                      - convert:
+                          type: "ClockToText"
+                          text: "Format:>%H:%M"
+                    position: "0,130+10+20+$screen_height-130-10-20-70"
+                    size: "198,70"
+                - widget:
+                    font: "$F_bigger"
+                    halign: "right"
+                    render: "Label"
+                    source: "session.Event_Now"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "EventTime"
+                          text: "Remaining"
+                      - convert:
+                          type: "RemainingToText"
+                          text: "VFDOnlyMinutes"
+                    position: "198,130+10+20+$screen_height-130-10-20-70"
+                    size: "($screen_width-4)-198,70"
