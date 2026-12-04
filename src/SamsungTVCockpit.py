@@ -46,6 +46,7 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         Screen.__init__(self, session)
         self.skinName = "SamsungTVCockpit"
         HelpableScreen.__init__(self)
+        self.closed = False    # set by close(): what is still being loaded is ignored when it arrives
         self.service_center = ServiceCenter()
         self.last_service = None
 
@@ -166,6 +167,8 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         self["info"].setText(text)   # the skin shows the text and its canvas only when there is text (ConditionalShowHide)
 
     def downloadPostersCallback(self, filename, name):
+        if self.isClosed():
+            return
         logger.debug("downloadPostersCallback: filename=%r name=%r self.picname=%r", filename, name, self.picname)
         if name == self.picname:
             self.showPoster(filename, name)
@@ -191,6 +194,8 @@ class SamsungTVCockpit(Screen, HelpableScreen):
         threads.deferToThread(samsungRequest.getVODCategories, self.region).addCallback(self.getCategoriesCallback)
 
     def getCategoriesCallback(self, categories):
+        if self.isClosed():
+            return
         if not categories:
             self.session.open(MessageBox, _("There is no data for %s. It may be caused by geo-blocking, or Samsung TV Plus may not be available in your region.") % REGION_NAMES.get(self.region, self.region), type=MessageBox.TYPE_ERROR, timeout=10)
         else:
@@ -365,7 +370,11 @@ class SamsungTVCockpit(Screen, HelpableScreen):
                 self.getCategories()
         self.session.openWithCallback(loadSetupCallback, SamsungTVSetup)
 
+    def isClosed(self):
+        return self.closed is not False    # None once enigma2 has torn the screen down
+
     def close(self, *_args, **_kwargs):
+        self.closed = True
         if self.updatebutton in Silent.afterUpdate:
             Silent.afterUpdate.remove(self.updatebutton)
         Screen.close(self)
