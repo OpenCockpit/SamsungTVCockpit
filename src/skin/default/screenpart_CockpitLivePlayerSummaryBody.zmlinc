@@ -23,7 +23,7 @@
                           type: "EventName"
                           text: "Name"
                     position: "0,0"
-                    size: "198+($screen_width-4)-198,130"
+                    size: "$width-4,130"
                 - widget:
                     borderColor: "FdLcdAmber"
                     borderWidth: "2"
@@ -37,7 +37,7 @@
                           type: "EventTime"
                           text: "Progress"
                     position: "0,140"
-                    size: "198+($screen_width-4)-198,20"
+                    size: "$width-4,20"
                 - widget:
                     font: "$F_bigger"
                     halign: "left"
@@ -52,7 +52,7 @@
                       - convert:
                           type: "ClockToText"
                           text: "Format:>%H:%M"
-                    position: "0,130+10+20+$screen_height-130-10-20-70"
+                    position: "0,$height-70"
                     size: "198,70"
                 - widget:
                     font: "$F_bigger"
@@ -68,5 +68,5 @@
                       - convert:
                           type: "RemainingToText"
                           text: "VFDOnlyMinutes"
-                    position: "198,130+10+20+$screen_height-130-10-20-70"
-                    size: "($screen_width-4)-198,70"
+                    position: "198,$height-70"
+                    size: "($width-4)-198,70"
