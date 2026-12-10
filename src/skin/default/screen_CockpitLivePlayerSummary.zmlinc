@@ -1,0 +1,18 @@
+# CockpitLivePlayer on the display (LCD): the title of the event, under it its progress (in a frame); the end time left and the
+# remaining time right at the bottom
+screen:
+  name: "CockpitLivePlayerSummary"
+  position: "fill"
+  resolution: "396,240"
+  children:
+    - include:
+        file: "screenpart_LCDBackground"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        imagepath: "~/../images"
+    - include:
+        file: "screenpart_CockpitLivePlayerSummaryBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

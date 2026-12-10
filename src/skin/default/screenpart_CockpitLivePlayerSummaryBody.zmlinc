@@ -1,0 +1,76 @@
+# the content of the screen CockpitLivePlayerSummary
+# rows: the title | the progress bar with its frame | the end time and the remaining time (70 of a height of 240)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width-4"
+    height: "$height"
+    columns: ["*"]
+    rows: [130, 20, "*"]
+    spacing: "0,10"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$F_big"
+                    halign: "center"
+                    render: "Label"
+                    source: "session.Event_Now"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "EventName"
+                          text: "Name"
+      - row:
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_LCDProgress"
+                    source: "session.Event_Now"
+                    width: "e"
+                    height: "e"
+      - row:
+          - cell:
+              children:
+                - table:
+                    columns: [198, "*"]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$F_bigger"
+                                    halign: "left"
+                                    render: "Label"
+                                    source: "session.Event_Now"
+                                    transparent: "1"
+                                    size: "e,e"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "EventTime"
+                                          text: "EndTime"
+                                      - convert:
+                                          type: "ClockToText"
+                                          text: "Format:>%H:%M"
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$F_bigger"
+                                    halign: "right"
+                                    render: "Label"
+                                    source: "session.Event_Now"
+                                    transparent: "1"
+                                    size: "e,e"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "EventTime"
+                                          text: "Remaining"
+                                      - convert:
+                                          type: "RemainingToText"
+                                          text: "VFDOnlyMinutes"

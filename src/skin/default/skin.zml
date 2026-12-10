@@ -1,0 +1,16 @@
+skin:
+  children:
+    - include:
+        file: "globals"
+    - include:
+        file: "display_globals"
+    - include:
+        file: "screen_PRSPlugin"
+    - include:
+        file: "screen_PRSDownloadProgress"
+    - include:
+        file: "screen_CockpitLivePlayer"
+    - include:
+        file: "screen_CockpitLivePlayerSummary"
+    - include:
+        file: "screen_ScreenPVRState"

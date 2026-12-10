@@ -1,0 +1,22 @@
+# the end time of what CockpitLivePlayer plays: centered in the right column of the player panel
+- param: {name: "width"}
+- param: {name: "height"}
+- widget:
+    backgroundColor: "md_surface"
+    font: "$md_display_medium_emphasized"
+    foregroundColor: "md_on_surface"
+    halign: "center"
+    position: "0,0"
+    render: "Label"
+    size: "$width,$height"
+    source: "session.Event_Now"
+    transparent: "1"
+    valign: "center"
+    zPosition: "20"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "EndTime"
+      - convert:
+          type: "ClockToText"
+          text: "Format:>%H:%M"
