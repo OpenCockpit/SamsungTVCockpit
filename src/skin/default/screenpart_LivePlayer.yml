@@ -1,0 +1,14 @@
+# CockpitLivePlayer's panel: the common one of the players (screenpart_PlayerPanelBody), with CockpitLivePlayer's own parts in it
+screen:
+  name: "LivePlayer"
+  children:
+    - param: {name: "size"}
+    - include:
+        file: "screenpart_PlayerPanelBody"
+        position: "0,0"
+        size: "$size"
+        icon_part: "screenpart_PlayerIcon"
+        title_part: "screenpart_LivePlayerTitle"
+        times_part: "screenpart_LivePlayerTimes"
+        progress_part: "screenpart_LivePlayerProgress"
+        endtime_part: "screenpart_LivePlayerEndTime"
