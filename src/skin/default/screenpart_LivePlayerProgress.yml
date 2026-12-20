@@ -9,7 +9,7 @@
 - widget:
     alphatest: "blend"
     cornerRadius: "$radius_bar_thick"
-    foregroundColor: "md_primary"
+    foregroundColor: "FdLcdBlue"
     position: "0,88"
     render: "Progress"
     size: "$width,12"
