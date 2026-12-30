@@ -6,4 +6,3 @@ screen:
     - include:
         file: "screenpart_LivePlayer"
         position: "38,860"
-        size: "$size"

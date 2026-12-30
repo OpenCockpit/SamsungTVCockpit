@@ -28,7 +28,6 @@
                 - include:
                     file: "screenpart_LCDProgress"
                     source: "session.Event_Now"
-                    size: "e,e"
       - row:
           - cell:
               children:
@@ -45,7 +44,6 @@
                                     render: "Label"
                                     source: "session.Event_Now"
                                     transparent: "1"
-                                    size: "e,e"
                                     valign: "center"
                                     children:
                                       - convert:
@@ -62,7 +60,6 @@
                                     render: "Label"
                                     source: "session.Event_Now"
                                     transparent: "1"
-                                    size: "e,e"
                                     valign: "center"
                                     children:
                                       - convert:
