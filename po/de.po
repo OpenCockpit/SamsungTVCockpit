@@ -222,6 +222,21 @@ msgstr "Lade Samsung TV Bouquet, Picons und EPG"
 msgid "Silently download Samsung TV Plus"
 msgstr "Samsung TV Plus im Hintergrund aktualisieren"
 
+msgid "Skip ad break"
+msgstr "Werbeblock überspringen"
+
+msgid "No channel logo found in this recording."
+msgstr "In dieser Aufnahme wurde kein Senderlogo gefunden."
+
+msgid "No ad break found here."
+msgstr "Hier wurde kein Werbeblock gefunden."
+
+msgid "The end of the ad break was not found."
+msgstr "Das Ende des Werbeblocks wurde nicht gefunden."
+
+msgid "The ad break can't be skipped in this recording."
+msgstr "Der Werbeblock kann in dieser Aufnahme nicht übersprungen werden."
+
 msgid "End"
 msgstr "Ende"
 
