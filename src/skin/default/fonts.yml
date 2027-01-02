@@ -48,3 +48,9 @@
 - global:
     name: "md_display_medium_emphasized"
     value: "RobotoMedium;60"
+
+# The font of every line of a list of timers (the timers, the power timers, the AutoTimers): one size, so no line is smaller than another.
+# The lists of Common use it, and MaterialSkinCockpit has a fonts.yml of its own: it is there too.
+- global:
+    name: "timer_list_font"
+    value: "$md_body_large"

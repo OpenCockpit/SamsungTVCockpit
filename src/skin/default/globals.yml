@@ -12,6 +12,7 @@
     file: "defaults"
 
 # symbolic colors: the selected entry of a list is the inverse selection of Google TV (light grey, with dark blue text)
+
 - global:
     name: "backgroundColorSelected"
     value: "md_inverse_surface"

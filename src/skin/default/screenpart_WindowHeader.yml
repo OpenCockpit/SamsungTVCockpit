@@ -10,12 +10,13 @@
           - cell: {colspan: 4}
       - row:
           - cell: {}
-          # the screen header on its canvas (1 px lower)
+          # the screen header on its canvas (it starts 1 px lower and ends with it, over the body)
           - cell:
               children:
                 - eLabel:
                     backgroundColor: "md_surface_container_high"
                     position: "0,1"
+                    size: "100%,$cheight-1"
                     zPosition: "19"
                 - widget:
                     addon: "ScreenHeader"
